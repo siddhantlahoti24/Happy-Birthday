@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Sakshi 🎉</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #fce7f3, #e0f2fe);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      width: 100%;
+      max-width: 430px;
+      background: rgba(255,255,255,0.95);
+      border-radius: 24px;
+      padding: 34px 26px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+      animation: fadeIn 0.6s ease;
+    }
+
+    .page.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { color: #db2777; margin-top: 0; }
+    p { color: #374151; line-height: 1.6; }
+
+    button {
+      border: none;
+      background: #ec4899;
+      color: white;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 18px;
+    }
+
+    button:hover { background: #db2777; }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .photo-grid img {
+      width: 100%;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: #fde68a;
+    }
+
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="confetti"></canvas>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <h1>Hey Sakshi 🎈</h1>
+  <p>
+    This isn’t just a birthday message.
+    It’s a small journey made just for you ✨
+  </p>
+  <button onclick="goToPage(2)">Begin 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <h1>Happy Birthday 🎂</h1>
+  <p>
+    Another year of memories, smiles, and quiet strength.
+    You make days lighter just by being you 💫
+  </p>
+  <button onclick="goToPage(3)">Moments 📸</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <h1>Some Favorite Moments 🌸</h1>
+  <p>Little snapshots that say a lot.</p>
+  <div class="photo-grid">
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+  </div>
+  <button onclick="goToPage(4)">More ✨</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+  <h1>More Memories 💕</h1>
+  <p>Because six photos are never enough.</p>
+  <div class="photo-grid">
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+    <img src="https://via.placeholder.com/300" />
+  </div>
+  <button onclick="goToPage(5)">One Last Page 🎉</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+  <h1>Always This You 🌷</h1>
+  <p>
+    Stay kind. Stay curious.
+    And never forget how appreciated you are.
+    Wishing you a year full of calm happiness 💖
+  </p>
+</div>
+
+<script>
+  function goToPage(n) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.getElementById('page' + n).classList.add('active');
+    if (n === 5) startConfetti();
+  }
+
+  const canvas = document.getElementById('confetti');
+  const ctx = canvas.getContext('2d');
+  let confetti = [];
+
+  function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+  }
+
+  window.addEventListener('resize', resizeCanvas);
+  resizeCanvas();
+
+  function createConfetti() {
+    return {
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height - canvas.height,
+      r: Math.random() * 6 + 4,
+      speed: Math.random() * 2 + 2,
+      color: `hsl(${Math.random() * 360}, 80%, 70%)`
+    };
+  }
+
+  function startConfetti() {
+    confetti = Array.from({ length: 220 }, createConfetti);
+    requestAnimationFrame(update);
+  }
+
+  function update() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach(c => {
+      ctx.beginPath();
+      ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+      ctx.fillStyle = c.color;
+      ctx.fill();
+      c.y += c.speed;
+      if (c.y > canvas.height) c.y = -10;
+    });
+    requestAnimationFrame(update);
+  }
+</script>
+
+</body>
+</html>
